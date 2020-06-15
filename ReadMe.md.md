@@ -15,17 +15,19 @@ There are ways methods to log  the messages using this lib
 
 Example 
 
-` logger::Logger log_obj; `
+``` cpp
+ logger::Logger log_obj; 
+```
 
  * Log the message at an appropriate levels.
+Example 
+
+ ` log_obj.Debug("sample message");  `
+
 
 Outcome this method will log the data as only essential parameters such as 
 
 `[logger name][log level][message]`
-
-Example 
-
- ` log_obj.Debug("sample message");  `
 
 ### [Method 2] Macro based Approach.
 
@@ -64,8 +66,10 @@ By default logger names is  "default logger" and can be changes via following me
 
 a) Using obj
 
-`logger::Logger log_obj;`
-`log_obj.SetLoggerName("new logger name");`
+```cpp
+logger::Logger log_obj;
+log_obj.SetLoggerName("new logger name");
+```
 
 b)Using MACRO 
 
@@ -117,27 +121,35 @@ std::string format()//some function defintion.
 
 ### Installation
 
-1. HEADER ONLY LIB 
+**1. Header only library**
 
-Just include the include directory in target.
+Just include the include directory.
+```cmake
+add_executable(<user_target_name> <user source file>)
+target_include_directories(<user_target_name> INTERFACE 
+	$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+	$<INSTALL_INTERFACE:include>)
+```
 
-2.  Direct Linking 
+**2. Direct Linking**
 
-It is implemented as interface library .
+Logger is implemented as interface library and can be linked as follows:-
 
-`add_executable(<user target name> <user source file>)`
+```cmake
+add_executable(<user_target_name> <user source file>)
+target_link_libraries(<user_target_name> logger_lib)
+```
 
-`target_link_libraries(<user_target_name> logger_lib)`
+**3. Using find_package()**
 
-3.Supports find package support
- 
-`find_package(logger_lib)`
-`if(logger_lib_FOUND)`
-`{`
-`add_executable(<user target name> <user source file>)`
-`target_link_libraries(<user_target_name> logger_lib)`
- `}`
-
-
+```cmake 
+find_package(logger_lib)
+if(logger_lib_FOUND) 
+{
+  add_executable(<user_target_name> <user source file>)
+  target_link_libraries(<user_target_name> logger_lib)
+}
+endif()
+```
 
 
