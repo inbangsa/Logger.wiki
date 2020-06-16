@@ -4,13 +4,13 @@
 
 Logging is an important part in the software development and helps for troubleshooting when something goes wrong in the software at customer side. To reproduce the scenario properly,  logging of messages at appropriate severity level is a must.This  is an attempt to make pythonic way of logging like obj.debug("sample message");  and Macro based Logging logger::DEBUG("sample message"). 
 
-### [2] Features
+### [2] Usage
 
 ### Different Ways to Log messages
 
-There are ways methods to log  the messages using this lib 
+There are two ways to log  the messages using this lib as described below :-  
 
-### [Method 1] Object based Approach 
+### 1. Object Based Approach 
  
  * Create an Object of class Logger .
  * Log the message at an appropriate levels.
@@ -18,20 +18,20 @@ There are ways methods to log  the messages using this lib
 Example 
 
 ``` csharp
-    logger::Logger log_obj; 
-    log_obj.Debug("sample message");  
+logger::Logger log_obj; 
+log_obj.Debug("sample message");  
 ```
 
-### [Method 2] Macro based Approach.
+### 2. Macro Based Approach
 
 ```csharp
-   logger::DEBUG("sample message"); 
+logger::DEBUG("sample message"); 
 ```
 
 ## [3] Configuration
-### [3A] Log Levels and their severity.
+### [3A] Log Levels and their Severity Order
 
-There are 5 log levels at which message will be logged namely
+There are 5 log levels at which message will be logged namely:-
 * OFF -> HIGHEST SEVERITY 
 * FATAL 
 * ERROR
@@ -46,10 +46,11 @@ This feature enables user to filter or log those message only which are equal or
 Example 
 
 ```csharp
-   logger::Logger log_obj;    `
-   log_obj.SetLogLevel(logger::log_level::DEBUG);
+logger::Logger log_obj;    
+log_obj.SetLogLevel(logger::log_level::DEBUG);
 ```
-Then all the messages at higher priority which are OFF, FATAL, ERROR and DEBUG will be logged and rest will be ignored.
+
+Here all the messages which are at higher priority i.e. OFF, FATAL, ERROR and DEBUG will be logged and rest will be ignored.
  
 ### [3C] Changing Logger Name
 
@@ -58,39 +59,45 @@ By default logger names is  "default logger" and can be changes via following me
 a) Using Object
 
 ```csharp
-   logger::Logger log_obj;
-   log_obj.SetLoggerName("new logger name");
+logger::Logger log_obj;
+log_obj.SetLoggerName("new logger name");
 ```
 b)Using MACRO 
 
 ```csharp
-   logger::SET_LOGGER_NAME("new logger name");
+logger::SET_LOGGER_NAME("new logger name");
 ```
 ### [3D] Default Formatter and Default Sink
 
 **1. Default Formatter**
 
-Default formatter formats the data and places in square brackets form
+Default formatter formats the data and places in square brackets form as described below:-
 
 [A] For object based method : Only essential parameters will be logged.
 
 ```txt
-   [logger name][log level][message]
+[logger name][log level][message]
 ```
 
 [B] For Macro based Approach : Captures extra information other than essential ones.
 
 ```txt
-  [date][time][filename][line number][calling function name][logger name][logger level][message] `
+[date][time][filename][line number][calling function name][logger name][logger level][message] `
 ```
 
 **2. Default Sink**
 
-This accepts the default formatter as an argument and record the data  in logs.txt file irrespective of any method.
-
+This accepts the default formatter as an parameter and records the data  in **logs.txt file** for both the methods.
 **Note**
 1. One method will not affect the setting to other one.  
 2. By default all the log messages will be logged in the same logs.txt file irrespective of any method .
+3. To change the filename for a particular method use 
+
+```cpp
+auto sink=std::make_shared<logger::DefaultSink>();
+sink->SetFileName("desired_file_name.txt");
+log_obj->SetSink(sink);
+```
 
 ### [3E] Creating user defined Formatter and Sink.
 
@@ -122,8 +129,8 @@ std::string format()//some function defintion.
 
 Just include the include directory.
 ```cmake
-   add_executable(<user_target_name> <user source file>)
-   target_include_directories(<user_target_name> INTERFACE 
+add_executable(<user_target_name> <user source file>)
+target_include_directories(<user_target_name> INTERFACE 
 	$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 	$<INSTALL_INTERFACE:include>)
 ```
@@ -133,20 +140,20 @@ Just include the include directory.
 Logger is implemented as interface library and can be linked as follows:-
 
 ```cmake
-   add_executable(<user_target_name> <user source file>)
-   target_link_libraries(<user_target_name> logger_lib)
+add_executable(<user_target_name> <user source file>)
+target_link_libraries(<user_target_name> logger_lib)
 ```
 
 **3. Using find_package()**
 
 ```cmake 
-   find_package(logger_lib)
-   if(logger_lib_FOUND) 
-   {
-     add_executable(<user_target_name> <user source file>)
-     target_link_libraries(<user_target_name> logger_lib)
-   }
-   endif()
+find_package(logger_lib)
+if(logger_lib_FOUND) 
+{
+ add_executable(<user_target_name> <user_source_file>)
+ target_link_libraries(<user_target_name> logger_lib)
+}
+endif()
 ```
 
 
