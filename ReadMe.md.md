@@ -132,21 +132,33 @@ User defined Formatter can be created by deriving the class from abstract class 
 Example 
 
 //can be formatter of any kind.
-`
+```cpp
 class UserDefinedFormatter::public IFormatter
 {
-std::string format()//some function defintion.
-
+private:
+ std::string format(const std::string& msg,const logger::log_level& log_level,const std::string& logger_name,const logger::internal::ExtractedLogCredentials& log_credentials) override
+  {
+    //User defined definition to format the data.   
+ }
 };
+```cpp
 
 
-// can be any sink wenserver etc.
-`class UserdefinedSink: public ISink
+// User defined sink can be File, database, anyserver etc which can implemented easily as shown below:-
+
+```cpp
+class UserdefinedSink: public ISink
 {
-//Implement Ctor.
-//Implenent Record Function.
-
-};`
+void record(const std::string& msg,
+    const logger::log_level& log_level,
+    const std::string& logger_name,
+    const logger::internal::ExtractedLogCredentials& log_credentials) override
+  {
+    auto formatted_data = formatter_ptr->FormatData(msg, log_level, logger_name, log_credentials);
+    //user defined definition to record the data to a sink.    
+  }
+};
+```
 
 
 ### [4] Installation
