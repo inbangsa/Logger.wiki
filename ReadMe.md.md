@@ -6,7 +6,7 @@ Logging is an important part in the software development and helps for troublesh
 
 ### [2] Usage
 
-### Different Ways to Log messages
+###[2A] Different Ways to Log messages
 
 There are two ways to log  the messages using this lib as described below :-  
 
@@ -24,8 +24,32 @@ log_obj.Debug("sample message");
 
 ### 2. Macro Based Approach
 
+Example
+
 ```csharp
 logger::DEBUG("sample message"); 
+```
+###[2B] Logging Messages at various log levels.
+
+Messages can be logged at OFF,FATAL,ERROR,DEBUG,WARN,TRACE levels.
+
+### 1. Object Based Approach 
+ 
+Example 
+
+``` csharp
+logger::Logger log_obj; 
+log_obj.Log(logger::log_level::ERROR,"sample message");//using Log function.
+log_obj.Fatal("some message"); //directly logging at a particular level.  
+```
+
+### 2. Macro Based Approach
+
+Example
+
+```csharp
+logger::LOG(logger::log_level::ERROR,"sample message");//using LOG function.
+logger::FATAL("some message");//directly logging at a particular level. 
 ```
 
 ## [3] Configuration
@@ -88,6 +112,7 @@ Default formatter formats the data and places in square brackets form as describ
 **2. Default Sink**
 
 This accepts the default formatter as an parameter and records the data  in **logs.txt file** for both the methods.
+
 **Note**
 1. One method will not affect the setting to other one.  
 2. By default all the log messages will be logged in the same logs.txt file irrespective of any method .
