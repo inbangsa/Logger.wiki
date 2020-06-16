@@ -6,7 +6,7 @@ Logging is an important part in the software development and helps for troublesh
 
 ### [2] Usage
 
-###[2A] Different Ways to Log messages
+### [2A] Different Ways to Log messages
 
 There are two ways to log  the messages using this lib as described below :-  
 
@@ -29,7 +29,7 @@ Example
 ```csharp
 logger::DEBUG("sample message"); 
 ```
-###[2B] Logging Messages at various log levels.
+### [2B] Logging Messages at various log levels.
 
 Messages can be logged at OFF,FATAL,ERROR,DEBUG,WARN,TRACE levels.
 
@@ -116,13 +116,14 @@ This accepts the default formatter as an parameter and records the data  in **lo
 **Note**
 1. One method will not affect the setting to other one.  
 2. By default all the log messages will be logged in the same logs.txt file irrespective of any method .
-3. To change the filename for a particular method use 
-
+3. To change the filename for a particular  method  say Object based Approach use :-
+ 
 ```cpp
 auto sink=std::make_shared<logger::DefaultSink>();
 sink->SetFileName("desired_file_name.txt");
 log_obj->SetSink(sink);
 ```
+and similarly for macro based approach.
 
 ### [3E] Creating user defined Formatter and Sink.
 
@@ -181,4 +182,5 @@ if(logger_lib_FOUND)
 endif()
 ```
 
-
+### [5] TODO
+* Implementing various types of sink like daily logger etc. 
