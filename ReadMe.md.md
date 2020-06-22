@@ -118,7 +118,7 @@ This accepts the default formatter as an parameter and records the data  in **lo
 2. By default all the log messages will be logged in the same logs.txt file irrespective of any method .
 3. To change the filename for a particular  method  say Object based Approach use :-
  
-```cpp
+```csharp
 auto sink=std::make_shared<logger::DefaultSink>();
 sink->SetFileName("desired_file_name.txt");
 log_obj->SetSink(sink);
@@ -132,7 +132,7 @@ User defined Formatter can be created by deriving the class from abstract class 
 Example 
 
 //can be formatter of any kind.
-```cpp
+```csharp
 class UserDefinedFormatter::public IFormatter
 {
 private:
@@ -141,12 +141,8 @@ private:
     //User defined definition to format the data.   
  }
 };
-```cpp
-
-
 // User defined sink can be File, database, anyserver etc which can implemented easily as shown below:-
 
-```cpp
 class UserdefinedSink: public ISink
 {
 void record(const std::string& msg,
