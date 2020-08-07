@@ -56,12 +56,12 @@ logger::FATAL("some message");//directly logging at a particular level.
 ### [3A] Log Levels and their Severity Order
 
 There are 5 log levels at which message will be logged namely:-
-* OFF -> HIGHEST SEVERITY 
-* FATAL 
+* OFF -> No logging
+* FATAL ->HIGHEST VERBOSITY LEVEL 
 * ERROR
 * DEBUG 
 * WARN 
-* TRACE--> LOW SEVERITY 
+* TRACE--> LOW VERBOSITY LEVEL
 
 ### [3B] Selective Logging
 
