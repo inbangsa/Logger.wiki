@@ -59,8 +59,8 @@ There are 5 log levels at which message will be logged namely:-
 * OFF -> No logging
 * FATAL ->HIGHEST VERBOSITY LEVEL 
 * ERROR
-* DEBUG 
 * WARN 
+* DEBUG 
 * TRACE--> LOW VERBOSITY LEVEL
 
 ### [3B] Selective Logging
